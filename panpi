@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sürpriz ❤️</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#000;
+overflow:hidden;
+font-family:Arial,sans-serif;
+}
+
+#bomb{
+font-size:120px;
+cursor:pointer;
+transition:0.3s;
+}
+
+#bomb:hover{
+transform:scale(1.1);
+}
+
+#message{
+display:none;
+position:absolute;
+text-align:center;
+color:white;
+font-size:60px;
+font-weight:bold;
+animation:pop 1s ease forwards;
+text-shadow:0 0 20px red;
+}
+
+@keyframes pop{
+0%{
+transform:scale(0);
+opacity:0;
+}
+100%{
+transform:scale(1);
+opacity:1;
+}
+}
+
+.shake{
+animation:shake 0.5s;
+}
+
+@keyframes shake{
+0%{transform:translate(5px,5px);}
+25%{transform:translate(-5px,-5px);}
+50%{transform:translate(5px,-5px);}
+75%{transform:translate(-5px,5px);}
+100%{transform:translate(0,0);}
+}
+
+.heart{
+position:absolute;
+font-size:30px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px);
+opacity:1;
+}
+100%{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="bomb">💣</div>
+
+<div id="message">
+💥<br>
+SENİ ÇOK SEVİYORUM ❤️
+</div>
+
+<audio id="music" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const bomb = document.getElementById("bomb");
+const msg = document.getElementById("message");
+const music = document.getElementById("music");
+
+bomb.onclick = () => {
+
+document.body.classList.add("shake");
+
+setTimeout(()=>{
+document.body.classList.remove("shake");
+},500);
+
+bomb.style.display="none";
+msg.style.display="block";
+
+music.play();
+
+setInterval(()=>{
+const heart=document.createElement("div");
+heart.innerHTML="❤️";
+heart.className="heart";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+
+},150);
+
+};
+
+</script>
+
+</body>
+</html>
